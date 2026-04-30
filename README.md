@@ -6,24 +6,33 @@ Skills follow the usual layout: a directory per skill with `SKILL.md` containing
 
 ## Installation
 
-Install from GitHub using the Skills CLI (`npx skills`):
+Install **every skill in this repo in one shot** using the Skills CLI `--all` flag (covers all bundles: `ken-swe`, `persona`, `ken-skills`, `ai-ml`):
 
 ```sh
-npx skills add <owner>/<repo>
+npx skills add RayBoo7/skills --all -g -y
 ```
 
-Examples (replace `owner/repo` with your public GitHub path):
+- `--all` — install all discovered skills (`--skill '*'` plus non-interactive defaults).
+- `-g` — global (available in every project); omit for project-only installs.
+- `-y` — skip confirmation prompts.
+
+List what would be installed (no writes):
 
 ```sh
-npx skills add owner/skills
-npx skills add owner/skills@ai-ml
+npx skills add RayBoo7/skills -l -y
 ```
 
-Browse and discover bundles at [skills.sh](https://skills.sh/).
+Install a subset:
+
+```sh
+npx skills add RayBoo7/skills --skill pytorch --skill karpathy-guidelines -g -y
+```
+
+Browse discovery at [skills.sh](https://skills.sh/).
 
 ## Bundles
 
-Bundles are sibling directories containing `.claude-plugin/plugin.json` and a `skills/` directory. Bundle id in installs is the `name` in that plugin file.
+Each bundle is a top-level folder with `.claude-plugin/plugin.json` and a `skills/` directory.
 
 ### [ken-swe](./ken-swe/README.md)
 
@@ -39,13 +48,9 @@ Skill authoring — scaffold, review, and improve `SKILL.md` files against clear
 
 ### [ai-ml](./ai-ml/README.md)
 
-Machine learning, deep learning, LLM app patterns, and data science tooling (PyTorch, Hugging Face, LangChain, LlamaIndex, scikit-learn, NumPy/Pandas/SciPy/JAX, Jupyter, NLP, API patterns, and related topics).
-
-See [ai-ml/README.md](./ai-ml/README.md) for the skill name list.
+Machine learning, deep learning, LLM patterns, and data science. See [ai-ml/README.md](./ai-ml/README.md) for the skill name list.
 
 ## Local workflow
-
-Use `./skills.sh` to list bundles, scaffold a new skill, or symlink skills into `~/.claude/skills/`:
 
 ```sh
 ./skills.sh list
@@ -55,6 +60,6 @@ Use `./skills.sh` to list bundles, scaffold a new skill, or symlink skills into 
 ./skills.sh unlink [bundle]
 ```
 
-## Publishing this repository
+## Publishing
 
-Make the repo public on GitHub, push the default branch, then others can install with `npx skills add <your-owner>/<your-repo>` after it appears on the registry.
+Keep the GitHub repo **public** so `npx skills` can clone it. After changes, push to `main`; the CLI pulls from `https://github.com/RayBoo7/skills`.
