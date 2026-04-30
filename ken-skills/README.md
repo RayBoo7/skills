@@ -1,6 +1,6 @@
 # ken-skills
 
-Ken's skill authoring toolkit. Write, review, and improve Claude Code skills.
+Skill authoring toolkit for writing, reviewing, and improving agent skills (`SKILL.md` files).
 
 ## Skills
 

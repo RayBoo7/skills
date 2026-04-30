@@ -1,6 +1,6 @@
 # ken-swe
 
-Ken's software engineering skill suite. Covers the full development lifecycle — from planning and feature work to bug fixing, frontend design, and code quality.
+Software engineering skill suite covering the development lifecycle—from planning and feature work through bug fixing, frontend design, and code quality.
 
 ## Skills
 

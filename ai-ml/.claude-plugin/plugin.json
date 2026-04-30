@@ -1,0 +1,7 @@
+{
+  "name": "ai-ml",
+  "description": "Machine learning, deep learning, LLM applications, Jupyter workflows, NLP, PyTorch, Hugging Face; use when building or debugging ML/data/LLM code",
+  "author": {
+    "name": "skills"
+  }
+}

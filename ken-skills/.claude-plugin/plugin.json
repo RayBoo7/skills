@@ -1,7 +1,7 @@
 {
   "name": "ken-skills",
-  "description": "Ken's skill authoring toolkit",
+  "description": "Author agent skills—scaffold SKILL.md files, audit against guidelines, and apply structural and content fixes",
   "author": {
-    "name": "Ken"
+    "name": "skills"
   }
 }

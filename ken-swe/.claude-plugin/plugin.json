@@ -1,7 +1,7 @@
 {
   "name": "ken-swe",
-  "description": "Ken's software engineering skill suite: feature development, bug fixing, PRD writing, code review, frontend design, and polish",
+  "description": "Software engineering lifecycle skills: PRDs and planning, feature work, bug fixing, frontend design, code review, refactor and polish",
   "author": {
-    "name": "Ken"
+    "name": "skills"
   }
 }

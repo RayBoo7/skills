@@ -1,8 +1,0 @@
-{
-  "name": "mindrally-ml",
-  "description": "AI, ML, and data-science workflows from Mindrally: PyTorch, Hugging Face, LangChain, scikit-learn, NLP, Jupyter, and LLM app patterns",
-  "author": {
-    "name": "Ken",
-    "url": "https://github.com/kenlck"
-  }
-}

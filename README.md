@@ -1,73 +1,51 @@
 # skills
 
-Ken's Claude skill bundles: software engineering lifecycle, personas, skill authoring, plus **AI/ML & data-science** skills (Mindrally).
+Agent skill bundles for Cursor and Claude Code: software engineering workflows, personas, skill authoring guides, plus machine learning, LLMs, and data science.
+
+Skills follow the usual layout: a directory per skill with `SKILL.md` containing YAML frontmatter (`name`, `description`) plus markdown instructions.
 
 ## Installation
 
-With the [Skills CLI](https://skills.sh/):
+Install from GitHub using the Skills CLI (`npx skills`):
 
 ```sh
-npx skills add kenlck/skills
+npx skills add <owner>/<repo>
 ```
 
-Install a single bundle (example):
+Examples (replace `owner/repo` with your public GitHub path):
 
 ```sh
-npx skills add kenlck/skills@mindrally-ml
+npx skills add owner/skills
+npx skills add owner/skills@ai-ml
 ```
 
-Use `kenlck/<repo>` to match your public GitHub repository name. If this repo is named `boo` instead of `skills`, run `npx skills add kenlck/boo` (or your actual `owner/repo`).
+Browse and discover bundles at [skills.sh](https://skills.sh/).
 
 ## Bundles
 
+Bundles are sibling directories containing `.claude-plugin/plugin.json` and a `skills/` directory. Bundle id in installs is the `name` in that plugin file.
+
 ### [ken-swe](./ken-swe/README.md)
 
-Software engineering lifecycle — feature development, bug fixing, PRD writing, code review, frontend design, and polish.
+Software engineering lifecycle — feature development, bug fixing, PRDs, code review, frontend design, and polish.
 
-| Skill | Phase | Description |
-|-------|-------|-------------|
-| `karpathy-guidelines` | Foundation | Behavioral guardrails: surface assumptions, simplicity first, surgical changes, goal-driven execution |
-| `grill-me` | Planning | Relentlessly interview a plan until every decision branch is resolved |
-| `grill-with-docs` | Planning | Grill a plan against existing CONTEXT.md / ADRs; sharpen terminology and update docs inline |
-| `write-a-prd` | Planning | Write a PRD with embedded design direction |
-| `prd-to-plan` | Planning | Break a PRD into phased tracer-bullet vertical slices |
-| `feature-dev` | Implementation | Staged feature development: requirements → exploration → architecture → implementation → review |
-| `frontend-design` | Implementation | Build distinctive, production-grade frontend interfaces |
-| `bug-fix` | Debugging | Structured bug fixing: reproduce → root cause → fix design → implement → regression check |
-| `code-review` | Quality | Parallel multi-angle code review: simplicity, bugs, conventions & security |
-| `simplify` | Quality | Simplify and refine recently changed code |
-| `polish-ui` | Quality | Final quality pass before shipping |
+### [persona](./persona/README.md)
 
-### [persona](./persona/)
-
-Role-based personas — activate a specialist mindset for engineering, design, fullstack work, and testing.
-
-| Skill | Description |
-|-------|-------------|
-| `software-engineer` | Senior engineer persona: clean architecture, SOLID principles, pragmatic problem-solving |
-| `web-design-engineer` | Web design engineer persona: distinctive, production-grade UI with HTML/CSS/JS |
-| `fullstack-developer` | Fullstack developer persona: end-to-end thinking across frontend, backend, and data layer |
-| `playwright-test-engineer` | Playwright test engineer persona: robust, maintainable E2E test coverage |
-| `editorial-engineer` | Senior content engineer persona: plan, research, write, and edit blog posts end-to-end |
-| `seo-engineer` | Senior SEO engineer persona: technical SEO, on-page, content strategy, GEO/AEO, and agent-readiness |
+Role-based personas — engineering, web design, fullstack, editorial, SEO, Playwright testing.
 
 ### [ken-skills](./ken-skills/README.md)
 
-Skill authoring toolkit — write, review, and improve Claude Code skills.
+Skill authoring — scaffold, review, and improve `SKILL.md` files against clear guidelines.
 
-| Skill | Description |
-|-------|-------------|
-| `write-a-skill` | Scaffold a new skill through requirements gathering and iterative drafting |
-| `review-skill` | Audit a skill against guidelines and produce a structured report |
-| `enhance-skill` | Review a skill and apply improvements to structure and content quality |
+### [ai-ml](./ai-ml/README.md)
 
-### [mindrally-ml](./mindrally-ml/README.md)
+Machine learning, deep learning, LLM app patterns, and data science tooling (PyTorch, Hugging Face, LangChain, LlamaIndex, scikit-learn, NumPy/Pandas/SciPy/JAX, Jupyter, NLP, API patterns, and related topics).
 
-AI, ML, and data science — curated from [Mindrally](https://github.com/mindrally-ai/skills).
+See [ai-ml/README.md](./ai-ml/README.md) for the skill name list.
 
-Includes skills such as: `analytics-data-analysis`, `anthropic-claude-development`, `autogen-development`, `computer-vision-opencv`, `data-analysis-jupyter`, `data-analyst`, `data-jupyter-python`, `deep-learning`, `deep-learning-python`, `deep-learning-pytorch`, `jax-best-practices`, `langchain-development`, `llamaindex-development`, `llm`, `machine-learning`, `matplotlib-best-practices`, `meta-prompt`, `nlp-natural-language-processing`, `numpy-best-practices`, `openai-api-development`, `pandas-best-practices`, `pytorch`, `scipy-best-practices`, `scikit-learn-best-practices`, `transformers-huggingface`.
+## Local workflow
 
-## Local workflow (symlinks)
+Use `./skills.sh` to list bundles, scaffold a new skill, or symlink skills into `~/.claude/skills/`:
 
 ```sh
 ./skills.sh list
@@ -77,14 +55,6 @@ Includes skills such as: `analytics-data-analysis`, `anthropic-claude-developmen
 ./skills.sh unlink [bundle]
 ```
 
-## Publishing to GitHub
+## Publishing this repository
 
-1. Create a **public** repository on GitHub (e.g. `kenlck/skills`).
-2. From this folder (`boo`): `git init`, commit, add remote `https://github.com/kenlck/skills.git`, push `main`.
-
-After indexing on [skills.sh](https://skills.sh/), others can install with `npx skills add kenlck/skills`.
-
-## Credits
-
-- `ken-swe` / `persona` / `ken-skills` — see original credits in each bundle README.
-- `mindrally-ml` — skill content sourced from [mindrally-ai/skills](https://github.com/mindrally-ai/skills) (review each skill's own license/attribution as needed).
+Make the repo public on GitHub, push the default branch, then others can install with `npx skills add <your-owner>/<your-repo>` after it appears on the registry.
